@@ -5,35 +5,45 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Compile SoulHunter
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout source code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Java 25
+      - name: Set up Java 25
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '25'
           cache: maven
+          cache-dependency-path: SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin/pom.xml
+
+      - name: Check project files
+        run: |
+          echo "Checking project..."
+          ls -la SoulHunter-3.2.1-Hosting-Deployment-Kit
+          test -f SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin/pom.xml
 
       - name: Build with Maven
-        working-directory: Paper-Plugin
+        working-directory: SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin
         run: mvn -B clean package
 
-      - name: Verify JAR exists
+      - name: Verify compiled JAR
         run: |
-          test -f Paper-Plugin/target/SoulHunter-3.3.0.jar
-          echo "SoulHunter build successful!"
+          test -f SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin/target/SoulHunter-3.3.0.jar
+          echo "SoulHunter compiled successfully!"
 
-      - name: Upload SoulHunter JAR
+      - name: Upload compiled plugin
         uses: actions/upload-artifact@v4
         with:
           name: SoulHunter-3.3.0
-          path: Paper-Plugin/target/SoulHunter-3.3.0.jar
+          path: SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin/target/SoulHunter-3.3.0.jar
           if-no-files-found: error
           retention-days: 30
