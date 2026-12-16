@@ -22,28 +22,41 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-          cache: maven
-          cache-dependency-path: SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin/pom.xml
 
-      - name: Check project files
+      - name: Find Maven project
+        id: locate
         run: |
-          echo "Checking project..."
-          ls -la SoulHunter-3.2.1-Hosting-Deployment-Kit
-          test -f SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin/pom.xml
+          POM=$(find . -type f -name pom.xml -not -path './.git/*' | head -n 1)
+
+          if [ -z "$POM" ]; then
+            echo "ERROR: No pom.xml found!"
+            find . -maxdepth 4 -type d
+            exit 1
+          fi
+
+          echo "Found Maven project: $POM"
+          echo "pom=$POM" >> "$GITHUB_OUTPUT"
 
       - name: Build with Maven
-        working-directory: SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin
-        run: mvn -B clean package
-
-      - name: Verify compiled JAR
+        id: build
         run: |
-          test -f SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin/target/SoulHunter-3.3.0.jar
-          echo "SoulHunter compiled successfully!"
+          mvn -B -f "${{ steps.locate.outputs.pom }}" clean package
+
+          PROJECT_DIR=$(dirname "${{ steps.locate.outputs.pom }}")
+          JAR=$(find "$PROJECT_DIR/target" -maxdepth 1 -type f -name '*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -n 1)
+
+          if [ -z "$JAR" ]; then
+            echo "ERROR: No compiled JAR found!"
+            exit 1
+          fi
+
+          echo "jar=$JAR" >> "$GITHUB_OUTPUT"
+          echo "Build successful: $JAR"
 
       - name: Upload compiled plugin
         uses: actions/upload-artifact@v4
         with:
           name: SoulHunter-3.3.0
-          path: SoulHunter-3.2.1-Hosting-Deployment-Kit/Paper-Plugin/target/SoulHunter-3.3.0.jar
+          path: ${{ steps.build.outputs.jar }}
           if-no-files-found: error
           retention-days: 30
