@@ -1,0 +1,39 @@
+
+name: Build SoulHunter 3.3.0
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compile SoulHunter
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Install Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Build with Maven
+        working-directory: Paper-Plugin
+        run: mvn -B clean package
+
+      - name: Verify JAR exists
+        run: |
+          test -f Paper-Plugin/target/SoulHunter-3.3.0.jar
+          echo "SoulHunter build successful!"
+
+      - name: Upload SoulHunter JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: SoulHunter-3.3.0
+          path: Paper-Plugin/target/SoulHunter-3.3.0.jar
+          if-no-files-found: error
+          retention-days: 30
