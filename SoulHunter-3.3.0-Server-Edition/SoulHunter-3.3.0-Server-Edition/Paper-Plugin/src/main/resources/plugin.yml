@@ -1,0 +1,31 @@
+name: SoulHunter
+version: 3.3.0
+main: com.soulhunter.SoulHunterPlugin
+api-version: '26.2'
+author: SoulHunter SMP
+softdepend: [WorldEdit]
+commands:
+  soul:
+    description: View and manage your Soul progression.
+    usage: /soul <status|upgrade|reroll|cast|revive>
+  souladmin:
+    description: SoulHunter administration.
+    permission: soulhunter.admin
+    usage: /souladmin <set|fragments|reset|giveitem|removeitem|retire|reissue|stock|givecomponent|givegolem|cooldown>
+  soultrial:
+    description: Start or manage a Soul Trial.
+    usage: /soultrial <start|status|cancel>
+  soulritual:
+    description: Manage contested Soul rituals.
+    usage: /soulritual <start|status|cancel>
+  soulitem:
+    description: Manage special item upgrades.
+    usage: /soulitem <info|upgrade|stock>
+  soulstructure:
+    description: Administer rare structures.
+    permission: soulhunter.admin
+    usage: /soulstructure <list|spawn|tp|reset|remove>
+permissions:
+  soulhunter.admin: {default: op}
+  soulhunter.moderator: {default: op}
+  soulhunter.structures.bypass: {default: op}

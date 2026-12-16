@@ -1,0 +1,279 @@
+# SoulHunter 3.2.1 configuration
+
+settings:
+  ghost-deaths: 10
+  pvp-fragments-per-kill: 1
+  anti-farm-hours: 24            # the same killer only earns a fragment from the same victim once per window
+  one-special-item-per-player: true
+  ritual-claim-seconds: 10
+  trident-festival-currency: fragments
+  use-custom-models: true       # set true ONLY when your resource pack provides soulhunter:<item_id> item models
+
+souls:
+  upgrade-costs: [3, 5]          # level I->II, II->III
+  reroll-cost: 8
+  revive-cost: 8
+  cooldown-seconds:
+    BLOOD: 35
+    GUARDIAN: 30
+    VAMPIRE: 30
+    TRACKER: 45
+    TELEPORT: 30
+    FROST: 30
+    TITAN: 60
+    GOLEM: 60
+  golem:
+    health: [80, 100, 120]
+    damage: [10, 13, 16]
+    lifetime-seconds: [20, 25, 30]
+    eye-range: 18
+    eye-damage: 6
+    protection-radius: 15
+
+trident-festival:
+  upgrade-costs: [5, 10, 13]     # level I->II, II->III (the third value is reserved)
+  tridents-consumed: 10
+  radius: 30
+  cooldown-seconds: 60
+  level-damage: [5.0, 7.0, 9.0]
+  level-lightning-count: [3, 5, 7]
+
+items:
+  strip-invalid: true            # remove retired / unregistered / duplicated special items from inventories
+  # Copies that may ever exist. -1 = unlimited. Retired copies still count; removed copies return to stock.
+  stock:
+    SOULREAPER: -1
+    FROSTBITE: -1
+    VOIDBREAKER: -1
+    BLOODTHORN: 1
+    SOUL_SOVEREIGN: 1
+    ENDBRINGER: 1
+    HEART_OF_THE_FALLEN: 5
+    VOID_COMPASS: 5
+    SOUL_LANTERN: 5
+    ANCIENT_CORE: 5
+    TRIDENT_FESTIVAL: -1
+  # cooldown-seconds:            # optional per-item overrides
+  #   SOULREAPER: 35
+
+# Custom crafting recipes. Enabled recipes are automatically unlocked in each player's vanilla recipe book,
+# visible from the crafting-table recipe-book button. Ingredients are SoulHunter components or vanilla materials.
+# Set enabled: false to hide and disable an individual recipe. Relics remain progression/loot items.
+recipes:
+  SOULREAPER:
+    enabled: true
+    shape: ["SCS", "NWN", "SCS"]
+    ingredients: {"S": SOUL_CRYSTAL, "C": CORRUPTED_CORE, "N": NETHERITE_INGOT, "W": NETHERITE_SWORD}
+  FROSTBITE:
+    enabled: true
+    shape: ["FBF", "BWB", "FHF"]
+    ingredients: {"F": FROST_SHARD, "B": BLUE_ICE, "W": DIAMOND_SWORD, "H": WEAPON_HILT}
+  VOIDBREAKER:
+    enabled: true
+    shape: ["VCV", "OAO", "VHV"]
+    ingredients: {"V": VOID_SHARD, "C": CRYING_OBSIDIAN, "O": OBSIDIAN, "A": NETHERITE_AXE, "H": WEAPON_HILT}
+  TRIDENT_FESTIVAL:
+    enabled: true
+    shape: ["ATA", "SNS", "ATA"]
+    ingredients: {"A": ANCIENT_FRAGMENT, "T": TRIDENT, "S": SOUL_CRYSTAL, "N": NAUTILUS_SHELL}
+  BLOODTHORN:
+    enabled: true
+    shape: ["RHR", "NCN", "RHR"]
+    ingredients: {"R": REDSTONE_BLOCK, "H": WEAPON_HILT, "N": NETHERITE_INGOT, "C": CORRUPTED_CORE}
+  SOUL_SOVEREIGN:
+    enabled: true
+    shape: ["GNG", "SWS", "GCG"]
+    ingredients: {"G": GOLD_BLOCK, "N": NETHER_STAR, "S": SOUL_CRYSTAL, "W": WEAPON_HILT, "C": CORRUPTED_CORE}
+  ENDBRINGER:
+    enabled: true
+    shape: ["DED", "MNM", "DHD"]
+    ingredients: {"D": DRAGON_BREATH, "E": DRAGON_EGG, "M": NETHERITE_INGOT, "N": NETHER_STAR, "H": WEAPON_HILT}
+  DROWNED_GOD_TRIDENT:
+    enabled: true
+    shape: ["PNP", "HTH", "PNP"]
+    ingredients: {"P": PRISMARINE_SHARD, "N": NAUTILUS_SHELL, "H": HEART_OF_THE_SEA, "T": TRIDENT}
+
+drowned-god:
+  cooldown-seconds: 45
+  melee-bonus-damage: 2.0
+  throw-bonus-damage: 3.0
+  surge-radius: 6.0
+  surge-damage: 5.0
+  surge-slowness-ticks: 60
+
+trials:
+  allow-command-start: true      # false = trials can only be started at structure altars (admins can still use the command)
+  cooldown-hours: 2
+  arena-radius: 24               # radius for /soultrial start (structure trials use structures.types.<T>.arena-radius)
+  join-radius: 14                # players this close to the start point are pulled into the trial
+  max-players: 10
+  max-minutes: 25
+  protect-arena-blocks: true     # participants cannot place/break blocks inside the arena (stops pillar/trap cheese)
+  max-enemies-per-stage: 60
+  player-count-scale: 0.35       # +35% enemies per extra player (adds enemies, not just health)
+  player-health-scale: 0.06      # +6% enemy health per extra player
+  boss-health-per-extra-player: 0.2   # Minecraft caps max health at 1024
+  boss-slam-damage: 8
+  tiers:
+    CORRUPTED: {health-multiplier: 1.0, damage-multiplier: 1.0, wave-multiplier: 1, boss-health: 500.0, modifiers: 2}
+    CATACLYSM: {health-multiplier: 1.7, damage-multiplier: 1.5, wave-multiplier: 2, boss-health: 650.0, modifiers: 2}
+    APOCALYPSE: {health-multiplier: 2.5, damage-multiplier: 2.0, wave-multiplier: 3, boss-health: 800.0, modifiers: 3}
+  # Rewards: NAME:min:max:chance. Every surviving participant rolls independently.
+  rewards:
+    CORRUPTED:
+      - "SOUL_CRYSTAL:2:3:1.0"
+      - "CORRUPTED_CORE:1:1:0.35"
+      - "EXPERIENCE_BOTTLE:8:16:1.0"
+    CATACLYSM:
+      - "SOUL_CRYSTAL:3:5:1.0"
+      - "CORRUPTED_CORE:1:2:0.7"
+      - "VOID_SHARD:1:1:0.3"
+      - "FROST_SHARD:1:1:0.3"
+      - "WEAPON_HILT:1:1:0.12"
+    APOCALYPSE:
+      - "SOUL_CRYSTAL:5:8:1.0"
+      - "CORRUPTED_CORE:2:3:1.0"
+      - "ANCIENT_FRAGMENT:1:2:0.8"
+      - "SOULKEEPER_TROPHY:1:1:1.0"
+      - "VOID_SHARD:1:2:0.6"
+      - "FROST_SHARD:1:2:0.6"
+      - "WEAPON_HILT:1:1:0.35"
+
+ritual:
+  player-start-cooldown-hours: 24  # each player can initiate one ritual per day; only one ritual may run server-wide
+  reveal-x-minute: 5
+  reveal-z-minute: 10
+  reveal-exact-minute: 15
+  claim-minute: 30
+
+structures:
+  enabled: true
+  chunk-chance: 0.00035          # chance per NEWLY generated chunk (about 1 in 2,857); spacing keeps finds uncommon
+  min-spacing: 1000              # minimum horizontal distance between SoulHunter structures in the same world
+  max-terrain-variation: 6       # reject steep sites
+  blocks-per-tick: 2500
+  max-schematic-blocks: 40000000     # largest supplied build is about 34.1m positions; leave schematics disabled until mapped
+  max-schematic-chunks: 1024         # the End base covers about 784 chunks; prevents accidental enormous ticket ranges
+  schematic-slices-per-tick: 8      # each slice is at most 16x16x1 blocks; lower this if the server is under load
+  # Optional WorldEdit .schem overrides. Empty = use the built-in procedural structure.
+  # Files must be placed in plugins/SoulHunter/structures/.
+  types:
+    SOUL_SANCTUM:
+      enabled: true
+      schematic: ""                 # e.g. "soul_sanctum/ruined_sanctum.schem"
+      schematic-bounds: []            # [minX,minY,minZ,maxX,maxY,maxZ], relative to clipboard origin
+      schematic-keep-box: []          # optional teleport-restricted box; same six-coordinate format
+      schematic-vault-box: []         # optional teleport-restricted box; same six-coordinate format
+      markers: {}                     # custom marker kinds -> lists of relative [x,y,z] triples; see README
+      schematic-rotation: RANDOM     # RANDOM or NONE
+      paste-air: true                # true replaces terrain inside the schematic volume
+      weight: 30
+      worlds: [world]
+      tier: CORRUPTED
+      arena-radius: 15
+      min-distance-from-origin: 400
+      loot:
+        - "SOUL_CRYSTAL:3:6:1.0"
+        - "CORRUPTED_CORE:1:2:0.6"
+        - "WEAPON_HILT:1:1:0.25"
+        - "ANCIENT_CORE:1:1:0.10"
+        - "HEART_OF_THE_FALLEN:1:1:0.10"
+        - "DIAMOND:2:5:0.8"
+      secret-loot:
+        - "SOUL_CRYSTAL:1:2:1.0"
+        - "GOLDEN_APPLE:1:2:0.6"
+    ANCIENT_VAULT:
+      enabled: true
+      schematic: ""                 # e.g. "soul_sanctum/ruined_sanctum.schem"
+      schematic-bounds: []            # [minX,minY,minZ,maxX,maxY,maxZ], relative to clipboard origin
+      schematic-keep-box: []          # optional teleport-restricted box; same six-coordinate format
+      schematic-vault-box: []         # optional teleport-restricted box; same six-coordinate format
+      markers: {}                     # custom marker kinds -> lists of relative [x,y,z] triples; see README
+      schematic-rotation: RANDOM     # RANDOM or NONE
+      paste-air: true                # true replaces terrain inside the schematic volume
+      weight: 25
+      worlds: [world]
+      tier: CATACLYSM
+      arena-radius: 15
+      min-distance-from-origin: 600
+      loot:
+        - "SOUL_CRYSTAL:4:7:1.0"
+        - "ANCIENT_FRAGMENT:1:2:0.7"
+        - "HEART_OF_THE_FALLEN:1:1:0.2"
+        - "SOUL_LANTERN:1:1:0.15"
+        - "VOID_COMPASS:1:1:0.15"
+        - "NETHERITE_SCRAP:1:3:0.5"
+      secret-loot:
+        - "ANCIENT_FRAGMENT:1:1:0.6"
+        - "DIAMOND:3:6:1.0"
+    CORRUPTED_FORTRESS:
+      enabled: true
+      schematic: ""                 # e.g. "soul_sanctum/ruined_sanctum.schem"
+      schematic-bounds: []            # [minX,minY,minZ,maxX,maxY,maxZ], relative to clipboard origin
+      schematic-keep-box: []          # optional teleport-restricted box; same six-coordinate format
+      schematic-vault-box: []         # optional teleport-restricted box; same six-coordinate format
+      markers: {}                     # custom marker kinds -> lists of relative [x,y,z] triples; see README
+      schematic-rotation: RANDOM     # RANDOM or NONE
+      paste-air: true                # true replaces terrain inside the schematic volume
+      weight: 25
+      worlds: [world]
+      tier: CATACLYSM
+      arena-radius: 15
+      min-distance-from-origin: 600
+      loot:
+        - "SOUL_CRYSTAL:3:6:1.0"
+        - "CORRUPTED_CORE:2:3:0.9"
+        - "WEAPON_HILT:1:1:0.3"
+        - "ANCIENT_CORE:1:1:0.12"
+        - "NETHERITE_INGOT:1:2:0.4"
+      secret-loot:
+        - "CORRUPTED_CORE:1:1:0.5"
+        - "GOLDEN_APPLE:1:2:0.8"
+    VOID_CITADEL:
+      enabled: true
+      schematic: ""                 # e.g. "soul_sanctum/ruined_sanctum.schem"
+      schematic-bounds: []            # [minX,minY,minZ,maxX,maxY,maxZ], relative to clipboard origin
+      schematic-keep-box: []          # optional teleport-restricted box; same six-coordinate format
+      schematic-vault-box: []         # optional teleport-restricted box; same six-coordinate format
+      markers: {}                     # custom marker kinds -> lists of relative [x,y,z] triples; see README
+      schematic-rotation: RANDOM     # RANDOM or NONE
+      paste-air: true                # true replaces terrain inside the schematic volume
+      weight: 10
+      worlds: [world_the_end]
+      tier: APOCALYPSE
+      arena-radius: 15
+      min-distance-from-origin: 1200
+      loot:
+        - "SOUL_CRYSTAL:6:10:1.0"
+        - "VOID_SHARD:2:4:1.0"
+        - "ANCIENT_FRAGMENT:2:3:0.9"
+        - "WEAPON_HILT:1:2:0.6"
+        - "VOIDBREAKER:1:1:0.06"
+        - "ANCIENT_CORE:1:1:0.2"
+        - "VOID_COMPASS:1:1:0.2"
+      secret-loot:
+        - "VOID_SHARD:1:2:0.8"
+        - "ELYTRA:1:1:0.15"
+    FROZEN_RELIQUARY:
+      enabled: true
+      schematic: ""                 # e.g. "soul_sanctum/ruined_sanctum.schem"
+      schematic-bounds: []            # [minX,minY,minZ,maxX,maxY,maxZ], relative to clipboard origin
+      schematic-keep-box: []          # optional teleport-restricted box; same six-coordinate format
+      schematic-vault-box: []         # optional teleport-restricted box; same six-coordinate format
+      markers: {}                     # custom marker kinds -> lists of relative [x,y,z] triples; see README
+      schematic-rotation: RANDOM     # RANDOM or NONE
+      paste-air: true                # true replaces terrain inside the schematic volume
+      weight: 15
+      worlds: [world]
+      tier: CATACLYSM
+      arena-radius: 15
+      min-distance-from-origin: 600
+      loot:
+        - "SOUL_CRYSTAL:3:6:1.0"
+        - "FROST_SHARD:2:4:1.0"
+        - "WEAPON_HILT:1:1:0.25"
+        - "SOUL_LANTERN:1:1:0.2"
+        - "HEART_OF_THE_FALLEN:1:1:0.15"
+      secret-loot:
+        - "FROST_SHARD:1:2:0.8"
+        - "BLUE_ICE:8:16:1.0"
